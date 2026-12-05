@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ef" />
+    <meta name="description" content="Clipnote：轻巧、私密的视频笔记整理器。笔记保存在你的浏览器中。" />
+    <title>Clipnote — 视频笔记</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Clipnote 首页">
+          <span class="brand-mark" aria-hidden="true">c</span>
+          <span>clipnote<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-center"><span class="privacy-dot" aria-hidden="true"></span>你的笔记只保存在此浏览器</div>
+        <div class="topbar-actions">
+          <button class="button button-quiet" id="export-button" type="button" title="导出所有笔记为 JSON">导出</button>
+          <button class="button button-quiet" id="import-button" type="button" title="从 JSON 导入笔记">导入</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+          <button class="button button-primary" id="new-note-button" type="button"><span aria-hidden="true">＋</span> 新建笔记</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar" aria-label="笔记导航">
+          <div class="sidebar-heading">资料库</div>
+          <button class="nav-item is-active" data-scope="all" type="button"><span class="nav-icon">▤</span><span>全部笔记</span><span class="nav-count" id="all-count">0</span></button>
+          <button class="nav-item" data-scope="favorites" type="button"><span class="nav-icon">☆</span><span>我的收藏</span><span class="nav-count" id="favorite-count">0</span></button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-heading tag-heading">主题标签</div>
+          <div id="tag-list" class="tag-list"></div>
+          <div class="sidebar-spacer"></div>
+          <div class="sidebar-footnote"><span class="lock-icon" aria-hidden="true">⌑</span><div><strong>本地优先</strong><span>无需账号，不连接服务器</span></div></div>
+        </aside>
+
+        <section class="library" aria-label="笔记列表">
+          <div class="library-heading">
+            <div><p class="eyebrow" id="view-eyebrow">CLIPNOTE LIBRARY</p><h1 id="view-title">全部笔记</h1></div>
+            <span class="result-count" id="result-count">0 条</span>
+          </div>
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="搜索标题、内容或标签…" autocomplete="off" /><kbd>⌘ K</kbd></label>
+          <div id="note-list" class="note-list" aria-live="polite"></div>
+        </section>
+
+        <section id="detail-panel" class="detail-panel" aria-label="笔记详情">
+          <div id="detail-content" class="detail-content"></div>
+        </section>
+      </main>
+      <footer class="app-footer"><span>Clipnote <span id="app-version">v1.0</span></span><span>你的数据留在你的设备上</span></footer>
+    </div>
+
+    <dialog id="note-dialog" class="note-dialog">
+      <form id="note-form" method="dialog">
+        <div class="dialog-top"><div><p class="eyebrow">YOUR LIBRARY</p><h2 id="dialog-title">新建笔记</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="关闭">×</button></div>
+        <input id="note-id" type="hidden" />
+        <label class="field-label" for="note-title">标题 <span>*</span></label>
+        <input class="text-field" id="note-title" name="title" maxlength="120" required placeholder="给这段视频起个标题" />
+        <label class="field-label" for="note-url">视频链接 <span class="optional">选填</span></label>
+        <input class="text-field" id="note-url" name="url" type="url" placeholder="https://…" />
+        <label class="field-label" for="note-tags">标签 <span class="optional">用逗号分隔</span></label>
+        <input class="text-field" id="note-tags" name="tags" placeholder="例如：设计, 灵感" />
+        <label class="field-label" for="note-summary">摘要</label>
+        <textarea class="text-field text-area summary-area" id="note-summary" name="summary" rows="3" placeholder="记录这段视频的主要内容…"></textarea>
+        <label class="field-label" for="note-moments">关键时刻 <span class="optional">每行一个：时间 | 内容</span></label>
+        <textarea class="text-field text-area moments-area" id="note-moments" name="moments" rows="4" placeholder="00:42 | 一个重要观点\n02:15 | 值得回看的示范"></textarea>
+        <div class="dialog-actions"><button class="button button-quiet" type="button" id="cancel-dialog">取消</button><button class="button button-primary" type="submit">保存笔记</button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button id="mobile-detail-close" class="mobile-detail-close" type="button" aria-label="关闭笔记详情">收起详情</button>
+  </body>
+</html>

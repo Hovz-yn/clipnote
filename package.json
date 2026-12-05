@@ -1,0 +1,14 @@
+{
+  "name": "clipnote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first video notes library that keeps your notes in the browser",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 4173"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
