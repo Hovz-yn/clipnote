@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEMO_NOTES, isHttpUrl, normalizeImportedNote, parseMoments, searchNotes, toSeconds, youtubeUrlAtTime } from "../src/model.js";
+import { DEMO_NOTES, isHttpUrl, normalizeImportedNote, parseMoments, searchNotes, toSeconds, videoUrlAtTime, youtubeUrlAtTime } from "../src/model.js";
 
 test("search filters case-insensitively across title, summary, tags and moment text", () => {
   assert.deepEqual(searchNotes(DEMO_NOTES, { query: "GRID" }).map((note) => note.id), ["demo-grid"]);
@@ -36,4 +36,13 @@ test("imports sanitize unsafe URLs and invalid moments", () => {
   assert.deepEqual(cleaned.tags, ["study"]);
   assert.deepEqual(cleaned.moments, [{ time: "00:10", text: "good" }]);
   assert.equal(normalizeImportedNote({ title: "  " }), null);
+});
+
+test("Bilibili timestamp links preserve multi-part parameter and reject lookalike hosts", () => {
+  assert.equal(videoUrlAtTime("https://www.bilibili.com/video/BV1xx411c7mD", "02:18"), "https://www.bilibili.com/video/BV1xx411c7mD?t=138");
+  assert.equal(videoUrlAtTime("https://www.bilibili.com/video/BV1xx411c7mD?p=3", "1:02:03"), "https://www.bilibili.com/video/BV1xx411c7mD?p=3&t=3723");
+  assert.equal(videoUrlAtTime("https://m.bilibili.com/video/BV1xx411c7mD?t=9", "00:42"), "https://m.bilibili.com/video/BV1xx411c7mD?t=42");
+  assert.equal(videoUrlAtTime("https://b23.tv/abc123", "00:42"), "https://b23.tv/abc123?t=42");
+  assert.equal(videoUrlAtTime("https://bilibili.com.evil.example/video/BV1", "00:42"), null);
+  assert.equal(videoUrlAtTime("https://www.bilibili.com/video/BV1", "02:61"), null);
 });

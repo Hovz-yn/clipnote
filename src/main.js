@@ -1,4 +1,4 @@
-import { DEMO_NOTES, isHttpUrl, normalizeImportedNote, parseMoments, searchNotes, youtubeUrlAtTime } from "./model.js";
+import { DEMO_NOTES, isHttpUrl, normalizeImportedNote, parseMoments, searchNotes, videoUrlAtTime } from "./model.js";
 import { loadNotes, saveNotes } from "./storage.js";
 
 let notes = loadNotes();
@@ -82,7 +82,7 @@ function renderDetail() {
   }
   const sourceUrl = safeLink(note.sourceUrl);
   const moments = note.moments.length ? note.moments.map((moment) => {
-    const jumpUrl = sourceUrl ? youtubeUrlAtTime(sourceUrl, moment.time) : null;
+    const jumpUrl = sourceUrl ? videoUrlAtTime(sourceUrl, moment.time) : null;
     return `<div class="moment-row"><${jumpUrl ? `a href="${escapeHtml(jumpUrl)}" target="_blank" rel="noopener noreferrer"` : "span"} class="moment-time ${jumpUrl ? "" : "is-static"}" ${jumpUrl ? `aria-label="在新窗口打开视频 ${escapeHtml(moment.time)}"` : ""}>${escapeHtml(moment.time)}</${jumpUrl ? "a" : "span"}><div class="moment-text">${escapeHtml(moment.text)}</div></div>`;
   }).join("") : '<div class="summary-card">还没有添加关键时刻。编辑这条笔记即可补充。</div>';
   detailContent.innerHTML = `

@@ -100,25 +100,32 @@ export function toSeconds(time) {
   return hours * 3600 + minutes * 60 + seconds;
 }
 
-export function youtubeUrlAtTime(sourceUrl, time) {
+function urlAtTime(sourceUrl, time, isSupportedHost) {
   if (!isHttpUrl(sourceUrl)) return null;
   const seconds = toSeconds(time);
   if (seconds === null) return null;
   try {
     const url = new URL(sourceUrl);
-    const host = url.hostname.toLowerCase();
-    if (host === "youtu.be") {
-      url.searchParams.set("t", String(seconds));
-      return url.toString();
-    }
-    if (host === "youtube.com" || host.endsWith(".youtube.com")) {
-      url.searchParams.set("t", String(seconds));
-      return url.toString();
-    }
+    if (!isSupportedHost(url.hostname.toLowerCase())) return null;
+    // YouTube and Bilibili both accept ?t=<seconds>. Existing parameters
+    // (e.g. Bilibili's ?p= for multi-part videos) are preserved.
+    url.searchParams.set("t", String(seconds));
+    return url.toString();
   } catch {
     return null;
   }
-  return null;
+}
+
+export function videoUrlAtTime(sourceUrl, time) {
+  return urlAtTime(sourceUrl, time, (host) =>
+    host === "youtu.be" || host === "youtube.com" || host.endsWith(".youtube.com") ||
+    host === "bilibili.com" || host.endsWith(".bilibili.com") || host === "b23.tv");
+}
+
+// Kept for backward compatibility with existing imports/tests.
+export function youtubeUrlAtTime(sourceUrl, time) {
+  return urlAtTime(sourceUrl, time, (host) =>
+    host === "youtu.be" || host === "youtube.com" || host.endsWith(".youtube.com"));
 }
 
 export function searchNotes(notes, { query = "", tag = "all", favoritesOnly = false } = {}) {
