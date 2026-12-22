@@ -1,6 +1,6 @@
 # Clipnote
 
-[![CI](https://github.com/Hovz-yn/clipnote/actions/workflows/ci.yml/badge.svg)](https://github.com/Hovz-yn/clipnote/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **把视频里的重点，整理成随时可找的笔记。** Clipnote 是一个轻巧的本地优先视频笔记应用：记下摘要、标签和关键时间点，之后用搜索快速找回。
 
