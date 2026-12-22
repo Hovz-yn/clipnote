@@ -1,5 +1,7 @@
 # Clipnote
 
+[![CI](https://github.com/Hovz-yn/clipnote/actions/workflows/ci.yml/badge.svg)](https://github.com/Hovz-yn/clipnote/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **把视频里的重点，整理成随时可找的笔记。** Clipnote 是一个轻巧的本地优先视频笔记应用：记下摘要、标签和关键时间点，之后用搜索快速找回。
 
 > 演示数据全部为虚构示例。这个仓库不包含工作区里的任何个人图片、视频或原始分析笔记。
@@ -65,4 +67,4 @@ tests/          Node 内置测试
 
 ## 许可
 
-本仓库未附加开源许可证；除非作者另行授权，代码不授予额外使用许可。
+[MIT](LICENSE)
